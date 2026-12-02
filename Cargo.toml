@@ -142,3 +142,9 @@ egui_extras = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0
 egui_kittest = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
 eframe = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
 winit = { git = "https://github.com/storytold/winit.git", rev = "a517b3846ee8457d84ee4975110bfda6797c44dc" }
+
+# Stopgap until storytold/craft-libs builds craft-dwg for wasm32 (web DWG, #898): the pinned
+# craft-dwg with only the wasm32 change, in patches/craft-dwg. Drop it, and move the craft-libs rev,
+# once that change is merged there.
+[patch."https://github.com/storytold/craft-libs"]
+craft-dwg = { path = "patches/craft-dwg" }

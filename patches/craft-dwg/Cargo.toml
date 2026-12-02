@@ -1,0 +1,17 @@
+[package]
+name = "craft-dwg"
+description = "Bounded DWG↔DXF byte bridge with an optional child-process worker"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+# acadrust is used unmodified and on every target but FreeBSD aarch64 (#2526). On wasm32 it builds without memory-mapping and
+# the bridge runs in the caller's thread, with no worker process.
+[target.'cfg(not(all(target_os = "freebsd", target_arch = "aarch64")))'.dependencies]
+acadrust = "=0.6.6"
+log = { workspace = true }
